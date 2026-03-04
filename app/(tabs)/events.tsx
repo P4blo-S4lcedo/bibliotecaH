@@ -1,8 +1,8 @@
 import React from 'react';
-import { ScrollView, Text, StyleSheet } from 'react-native';
-import { useRootStore } from '../../viewmodels/RootStore';
-import EventCard from '../../components/EventCard';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import EventCard from '../../components/EventCard';
+import { useRootStore } from '../../viewmodels/RootStore';
 
 export default function Events() {
   const { events, reservedEvents, registerForEvent } = useRootStore();

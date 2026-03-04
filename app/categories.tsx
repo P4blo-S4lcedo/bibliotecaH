@@ -1,7 +1,7 @@
 import React from 'react';
-import { ScrollView, Text, View, StyleSheet } from 'react-native';
-import { useRootStore } from '../viewmodels/RootStore';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import BookCard from '../components/BookCard';
+import { useRootStore } from '../viewmodels/RootStore';
 
 export default function Categories() {
   const { books, favorites, toggleFavorite, visitBook } = useRootStore();

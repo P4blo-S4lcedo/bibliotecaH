@@ -1,7 +1,7 @@
 import React from 'react';
-import { ScrollView, Text, StyleSheet } from 'react-native';
-import { useRootStore } from '../../viewmodels/RootStore';
+import { ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRootStore } from '../../viewmodels/RootStore';
 
 export default function Reservations() {
   const { events, reservedEvents } = useRootStore();
