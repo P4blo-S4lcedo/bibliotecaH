@@ -11,7 +11,7 @@ export default function Categories() {
   const insets = useSafeAreaInsets();
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, paddingTop: 16 + insets.top, paddingBottom: 110 }}>
+    <ScrollView style={styles.container} contentContainerStyle={{ paddingHorizontal: '4%', paddingTop: 16 + insets.top, paddingBottom: 110 }}>
       <Text style={styles.heading}>Categorías</Text>
       {categories.map((cat) => (
         <View key={cat} style={{ marginBottom: 18 }}>

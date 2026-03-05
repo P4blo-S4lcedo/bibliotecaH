@@ -10,7 +10,7 @@ export default function Events() {
   const insets = useSafeAreaInsets();
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, paddingTop: 16 + insets.top, paddingBottom: 110 }}>
+  <ScrollView style={styles.container} contentContainerStyle={{ paddingHorizontal: '4%', paddingTop: 16 + insets.top, paddingBottom: 110 }}>
       <Text style={styles.heading}>Eventos y Actividades</Text>
       {events.map((e) => (
         <EventCard key={e.id} event={e} isRegistered={reservedEvents.includes(e.id)} onRegister={registerForEvent} />

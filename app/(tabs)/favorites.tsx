@@ -10,8 +10,8 @@ export default function Favorites() {
 
   const insets = useSafeAreaInsets();
 
-  return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, paddingTop: 16 + insets.top, paddingBottom: 110 }}>
+    return (
+      <ScrollView style={styles.container} contentContainerStyle={{ paddingHorizontal: '4%', paddingTop: 16 + insets.top, paddingBottom: 110 }}>
       <Text style={styles.heading}>Favoritos</Text>
       {favBooks.length === 0 ? <Text>No has marcado libros como favoritos.</Text> : favBooks.map((b) => (
         <BookCard key={b.id} book={b} isFavorite onToggleFavorite={toggleFavorite} onPress={(id) => visitBook(id)} />

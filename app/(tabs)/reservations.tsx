@@ -9,7 +9,7 @@ export default function Reservations() {
   const insets = useSafeAreaInsets();
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, paddingTop: 16 + insets.top, paddingBottom: 110 }}>
+    <ScrollView style={styles.container} contentContainerStyle={{ paddingHorizontal: '4%', paddingTop: 16 + insets.top, paddingBottom: 110 }}>
       <Text style={styles.heading}>Reservas / Inscripciones</Text>
       {my.length === 0 ? <Text>No estás inscrito en eventos.</Text> : my.map((e) => (
         <Text key={e.id} style={styles.event}>{e.name} — {e.date} {e.time}</Text>

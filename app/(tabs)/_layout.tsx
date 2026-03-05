@@ -1,7 +1,7 @@
-import React from 'react';
-import { Tabs } from 'expo-router';
-import { useColorScheme, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { Tabs } from 'expo-router';
+import React from 'react';
+import { Platform, useColorScheme } from 'react-native';
 import { Colors } from '../../constants/theme';
 
 export default function TabsLayout() {
@@ -18,9 +18,9 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: inactive,
         tabBarStyle: {
           position: 'absolute',
-          left: 12,
-          right: 12,
-          bottom: 12,
+          left: '2%',
+          right: '2%',
+          bottom: '2%',
           height: 64,
           borderRadius: 14,
           backgroundColor: Colors[colorScheme].background,

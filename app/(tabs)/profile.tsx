@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
-import { useRootStore } from '../../viewmodels/RootStore';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRootStore } from '../../viewmodels/RootStore';
 
 export default function Profile() {
   const { user, login, logout, updateProfile } = useRootStore();
@@ -19,7 +19,7 @@ export default function Profile() {
   const insets = useSafeAreaInsets();
 
   return (
-  <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, paddingTop: 16 + insets.top, paddingBottom: 110 }}>
+     <ScrollView style={styles.container} contentContainerStyle={{ paddingHorizontal: '4%', paddingTop: 16 + insets.top, paddingBottom: 110 }}>
       <Text style={styles.heading}>Perfil</Text>
       <Text>Nombre</Text>
       <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Nombre" />

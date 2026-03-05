@@ -1,13 +1,11 @@
-import { useRouter } from 'expo-router';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import BookCard from '../../components/BookCard';
 import { useRootStore } from '../../viewmodels/RootStore';
 
 export default function Home() {
-  const { books, favorites, toggleFavorite, visitBook, user } = useRootStore();
-  const router = useRouter();
+  const { books, favorites, toggleFavorite, visitBook } = useRootStore();
   const [query, setQuery] = useState('');
   const [filterType, setFilterType] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
@@ -25,17 +23,12 @@ export default function Home() {
   const types = Array.from(new Set(books.map((b) => b.type)));
   const categories = Array.from(new Set(books.map((b) => b.category)));
 
-  useEffect(() => {
-    // si no hay usuario, redirigir a login
-    if (!user) {
-      router.replace('/login');
-    }
-  }, [user]);
+  // Navigation decisions are handled by the root Stack in app/_layout.tsx
 
   const insets = useSafeAreaInsets();
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, paddingTop: 16 + insets.top, paddingBottom: 110 }}>
+    <ScrollView style={styles.container} contentContainerStyle={{ paddingHorizontal: '4%', paddingTop: 16 + insets.top, paddingBottom: 110 }}>
       <Text style={styles.heading}>Catálogo</Text>
       <TextInput placeholder="Buscar por nombre..." value={query} onChangeText={setQuery} style={styles.input} />
 

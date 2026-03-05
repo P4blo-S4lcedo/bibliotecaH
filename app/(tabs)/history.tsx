@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
-import { useRootStore } from '../../viewmodels/RootStore';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRootStore } from '../../viewmodels/RootStore';
 
 export default function History() {
   const { history, books } = useRootStore();
@@ -28,7 +28,7 @@ export default function History() {
   const insets = useSafeAreaInsets();
 
   return (
-  <ScrollView style={styles.container} contentContainerStyle={{ padding: 16, paddingTop: 16 + insets.top, paddingBottom: 110 }}>
+  <ScrollView style={styles.container} contentContainerStyle={{ paddingHorizontal: '4%', paddingTop: 16 + insets.top, paddingBottom: 110 }}>
       <Text style={styles.heading}>Historial</Text>
       <Text>Total visitados: {totalVisited}</Text>
       <Text>Visitados esta semana: {visitedThisWeek}</Text>
