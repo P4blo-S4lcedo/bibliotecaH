@@ -6,11 +6,15 @@
       "@/*": [
         "./*"
       ]
-    }
+    },
+    "types": ["nativewind/types"],
+    "jsx": "react-jsx"
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
+    "app/(tabs)/_layout.tsx",
+    "nativewind-env.d.ts",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
   ]

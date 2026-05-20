@@ -1,47 +1,71 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import React from 'react';
 import { Platform, useColorScheme } from 'react-native';
-import { Colors } from '../../constants/theme';
 
 export default function TabsLayout() {
-  const colorScheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const isDark = useColorScheme() === 'dark';
 
-  const tint = Colors[colorScheme].tabIconSelected;
-  const inactive = Colors[colorScheme].tabIconDefault;
+  const colors = {
+    active: isDark ? '#ffffff' : '#0a7ea4',
+    inactive: isDark ? '#8e8e93' : '#8a8a8a',
+    bg: isDark ? '#121212' : '#ffffff',
+  };
 
   return (
     <Tabs
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: tint,
-        tabBarInactiveTintColor: inactive,
+
+        tabBarActiveTintColor: colors.active,
+        tabBarInactiveTintColor: colors.inactive,
+
         tabBarStyle: {
           position: 'absolute',
-          left: '2%',
-          right: '2%',
-          bottom: '2%',
-          height: 64,
-          borderRadius: 14,
-          backgroundColor: Colors[colorScheme].background,
+          left: 16,
+          right: 16,
+          bottom: 16,
+          height: 70,
+          borderRadius: 20,
+
+          backgroundColor: colors.bg,
+
+          borderTopWidth: 0,
+
           shadowColor: '#000',
-          shadowOpacity: 0.08,
-          shadowRadius: 8,
-          elevation: 5,
-          paddingBottom: Platform.OS === 'web' ? 12 : 8,
+          shadowOpacity: 0.1,
+          shadowRadius: 12,
+          shadowOffset: { width: 0, height: 6 },
+
+          elevation: 10,
+          paddingBottom: Platform.OS === 'web' ? 10 : 8,
+          paddingTop: 10,
         },
-        tabBarLabelStyle: { fontSize: 12, paddingBottom: 6 },
-        tabBarIcon: ({ color, size }) => {
-          let name = 'ellipse';
-          const r = (route.name || '').toLowerCase();
-          if (r.includes('index') || r === 'index') name = 'book';
-          else if (r.includes('categories')) name = 'list';
-          else if (r.includes('events')) name = 'calendar';
-          else if (r.includes('favorites')) name = 'heart';
-          else if (r.includes('reservations')) name = 'checkmark-circle';
-          else if (r.includes('history')) name = 'time';
-          else if (r.includes('profile')) name = 'person';
-          return <Ionicons name={name as any} size={20} color={color} />;
+
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '600',
+        },
+
+        tabBarIcon: ({ color }) => {
+          const r = route.name;
+
+          const icons: Record<string, any> = {
+            index: 'book',
+            categories: 'list',
+            events: 'calendar',
+            favorites: 'heart',
+            reservations: 'checkmark-circle',
+            history: 'time',
+            profile: 'person',
+          };
+
+          return (
+            <Ionicons
+              name={icons[r] ?? 'ellipse'}
+              size={20}
+              color={color}
+            />
+          );
         },
       })}
     >

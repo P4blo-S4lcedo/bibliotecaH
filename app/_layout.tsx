@@ -1,12 +1,11 @@
 import { Slot } from 'expo-router';
-import React from 'react';
-import { RootStoreProvider } from '../viewmodels/RootStore';
+import { RootStoreProvider } from '../containers/RootStore';
+import '../styles/global.css';
 
-// Root layout: provide RootStore to the app and render the file-based routing Slot.
 export default function Layout() {
   return (
     <RootStoreProvider>
       <Slot />
     </RootStoreProvider>
-  );
+  );  
 }

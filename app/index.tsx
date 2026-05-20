@@ -1,20 +1,88 @@
 import { useRouter } from 'expo-router';
-import { useEffect } from 'react';
-import { useRootStore } from '../viewmodels/RootStore';
+import { useEffect, useRef } from 'react';
+
+import {
+  ActivityIndicator,
+  Text,
+  View,
+} from 'react-native';
+
+import { useRootStore } from '../containers/RootStore';
 
 export default function RootIndex() {
-  const { user } = useRootStore();
+  const {
+    user,
+    loadingAuth,
+    hasToken,
+  } = useRootStore();
+
   const router = useRouter();
 
+  const navigatedRef = useRef(false);
+
   useEffect(() => {
-    // small delay to avoid navigating before root layout / navigators mount
-    const t = setTimeout(() => {
-      if (user) router.replace('/(tabs)');
-      else router.replace('/login');
-    }, 30);
+    // esperar hydration
+    if (loadingAuth) return;
 
-    return () => clearTimeout(t);
-  }, [user]);
+    // evitar loops
+    if (navigatedRef.current) return;
 
-  return null;
+    const navigate = () => {
+      // NO TOKEN
+      if (!hasToken) {
+        navigatedRef.current = true;
+
+        router.replace('/login');
+
+        return;
+      }
+
+      // TOKEN + USER
+      if (hasToken && user) {
+        navigatedRef.current = true;
+
+        router.replace('/(tabs)');
+
+        return;
+      }
+
+      // TOKEN pero user null
+      // apiGetMe falló
+      if (hasToken && !user) {
+        navigatedRef.current = true;
+
+        router.replace('/login');
+      }
+    };
+
+    // hydration-safe navigation
+    requestAnimationFrame(() => {
+      setTimeout(navigate, 0);
+    });
+  }, [
+    user,
+    loadingAuth,
+    hasToken,
+    router,
+  ]);
+
+  return (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      <ActivityIndicator size="large" />
+
+      <Text
+        style={{
+          marginTop: 12,
+        }}
+      >
+        Cargando...
+      </Text>
+    </View>
+  );
 }
